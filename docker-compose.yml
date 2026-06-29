@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./hh_raw_vacancies.jsonl:/data/hh_raw_vacancies.jsonl
+      - ./vacancies.db:/app/vacancies.db
+    environment:
+      - JSONL_PATH=/data/hh_raw_vacancies.jsonl
+    restart: unless-stopped
